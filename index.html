@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeeTron — Case Study | Amaan Ullah Babar</title>
+  <meta name="description" content="VeeTron — AI-powered ambient documentation for veterinarians. UX case study by Amaan Ullah Babar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #1D9E75; --teal-light: #E1F5EE; --teal-mid: #5DCAA5; --teal-dark: #0F6E56;
+      --text-1: #111110; --text-2: #5a5a58; --text-3: #9a9a96;
+      --bg: #ffffff; --bg-2: #f6f6f4; --border: #e4e4e0;
+      --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', -apple-system, sans-serif; background: var(--bg); color: var(--text-1); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 960px; margin: 0 auto; padding: 0 28px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-size: 14px; font-weight: 500; color: var(--text-1); text-decoration: none; }
+    .nav-logo span { color: var(--teal); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-tag { font-size: 12px; color: var(--text-3); }
+    .nav-cta { font-size: 13px; font-weight: 500; color: var(--teal); text-decoration: none; border: 1px solid var(--teal-mid); border-radius: 20px; padding: 5px 14px; transition: background 0.15s; }
+    .nav-cta:hover { background: var(--teal-light); }
+
+    /* LAYOUT */
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-tag { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; background: var(--teal-light); color: var(--teal-dark); border-radius: 20px; padding: 4px 12px; margin-bottom: 16px; }
+    .section h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 24px; max-width: 640px; }
+    .section p { font-size: 15px; color: var(--text-2); line-height: 1.8; max-width: 700px; margin-bottom: 14px; }
+    .section p:last-of-type { margin-bottom: 0; }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; }
+    .hero-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; max-width: 760px; margin-bottom: 20px; }
+    .hero-sub { font-size: 17px; color: var(--text-2); line-height: 1.75; max-width: 600px; margin-bottom: 40px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--border); padding-top: 32px; }
+    .meta-item { padding-right: 36px; margin-right: 36px; border-right: 1px solid var(--border); }
+    .meta-item:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+    .meta-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); margin-bottom: 4px; }
+    .meta-val { font-size: 13px; font-weight: 500; color: var(--text-1); }
+
+    /* STATS */
+    .stats-bar { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 36px; }
+    .stat-card { background: var(--bg-2); border-radius: var(--r-xl); padding: 28px 24px; }
+    .stat-num { font-size: 40px; font-weight: 500; color: var(--teal); line-height: 1; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .stat-label { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+    /* RESEARCH */
+    .research-list { display: flex; flex-direction: column; gap: 12px; }
+    .r-item { display: flex; gap: 18px; align-items: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 22px 24px; }
+    .r-num { width: 30px; height: 30px; border-radius: 50%; background: var(--teal-light); color: var(--teal-dark); font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .r-title { font-size: 14px; font-weight: 500; color: var(--text-1); margin-bottom: 7px; }
+    .r-detail { font-size: 13px; color: var(--text-2); line-height: 1.7; margin-bottom: 7px; }
+    .r-cite { font-size: 11px; color: var(--text-3); }
+
+    /* PROBLEM */
+    .problem-box { border-left: 3px solid var(--teal); border-radius: 0 var(--r-lg) var(--r-lg) 0; background: var(--bg-2); padding: 24px 28px; margin-top: 8px; }
+    .problem-box p { font-size: 16px; color: var(--text-1); line-height: 1.8; max-width: none; margin-bottom: 18px; }
+    .formula-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .formula-pill { font-size: 11px; background: var(--teal-light); color: var(--teal-dark); border-radius: 20px; padding: 4px 14px; }
+
+    /* OPTIONS */
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .opt-card { border: 1px solid var(--border); border-radius: var(--r-xl); padding: 22px 24px; }
+    .opt-card.chosen { border: 1.5px solid var(--teal); }
+    .opt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+    .opt-name { font-size: 14px; font-weight: 500; color: var(--text-1); }
+    .badge { font-size: 10px; font-weight: 500; border-radius: 20px; padding: 3px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+    .badge-r { background: #FCEBEB; color: #A32D2D; }
+    .badge-c { background: var(--teal-light); color: var(--teal-dark); }
+    .opt-desc { font-size: 13px; color: var(--text-2); line-height: 1.7; margin-bottom: 8px; }
+    .opt-reason { font-size: 12px; color: var(--text-3); line-height: 1.65; font-style: italic; }
+
+    /* TRADEOFF */
+    .tradeoff-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .tc-col { background: var(--bg-2); border-radius: var(--r-lg); padding: 22px; }
+    .tc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+    .tc-gained .tc-label { color: var(--teal-dark); }
+    .tc-lost   .tc-label { color: #A32D2D; }
+    .tc-why    .tc-label { color: #854F0B; }
+    .tc-text { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+
+    /* SCREENS */
+    .screens-list { display: flex; flex-direction: column; gap: 60px; }
+    .screen-pair { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: start; }
+    .screen-pair.flip { grid-template-columns: 0.85fr 1.15fr; }
+    .screen-pair.flip .screen-frame { order: 2; }
+    .screen-pair.flip .screen-note  { order: 1; }
+    .screen-frame { border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border); box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+    .browser-bar { background: #f0f0ee; padding: 10px 14px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--border); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .screen-frame img { width: 100%; display: block; }
+    .screen-note { padding-top: 8px; }
+    .sn-step { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-light); color: var(--teal-dark); font-size: 12px; font-weight: 500; margin-bottom: 14px; }
+    .sn-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: var(--text-1); margin-bottom: 14px; line-height: 1.35; }
+    .sn-body { font-size: 14px; color: var(--text-2); line-height: 1.8; }
+    .sn-body strong { color: var(--teal-dark); font-weight: 500; }
+
+    /* OUTCOME */
+    .outcome-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-bottom: 16px; }
+    .oc-card { background: var(--bg-2); border-radius: var(--r-lg); padding: 24px; }
+    .oc-num { font-size: 32px; font-weight: 500; color: var(--teal); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .oc-label { font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 8px; }
+    .oc-cite { font-size: 11px; color: var(--text-3); font-style: italic; }
+    .disclaimer { font-size: 12px; color: var(--text-3); }
+
+    /* NEXT */
+    .next-box { background: var(--bg-2); border-radius: var(--r-xl); padding: 28px 32px; }
+    .next-box p { font-size: 15px; color: var(--text-2); line-height: 1.8; max-width: none; margin-bottom: 14px; }
+    .next-box p:last-child { margin-bottom: 0; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 36px 0; margin-top: 20px; text-align: center; }
+    .footer-text { font-size: 13px; color: var(--text-3); }
+    .footer-text a { color: var(--teal); text-decoration: none; }
+    .footer-text a:hover { text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 720px) {
+      .hero { padding: 48px 0 40px; }
+      .stats-bar { grid-template-columns: 1fr; }
+      .screen-pair, .screen-pair.flip { grid-template-columns: 1fr; }
+      .screen-pair.flip .screen-frame { order: 0; }
+      .screen-pair.flip .screen-note  { order: 0; }
+      .tradeoff-row { grid-template-columns: 1fr; }
+      .outcome-grid { grid-template-columns: 1fr; }
+      .meta-row { flex-direction: column; gap: 18px; }
+      .meta-item { border-right: none; padding-right: 0; margin-right: 0; }
+      .nav-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="https://uxamaan.com">Amaan <span>·</span> uxamaan.com</a>
+    <div class="nav-right">
+      <span class="nav-tag">Case Study — VeeTron</span>
+      <a class="nav-cta" href="https://uxamaan.com">Portfolio ↗</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-eyebrow">Case Study &nbsp;·&nbsp; Vee.Vet &nbsp;·&nbsp; AI Product Design &nbsp;·&nbsp; 2025</div>
+    <h1>VeeTron — from 8 minutes per note to 90 seconds of review</h1>
+    <p class="hero-sub">Designing an AI-powered ambient documentation system for veterinarians — so the consultation stays clinical, not clerical.</p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="meta-label">Product</div>
+        <div class="meta-val">Vee.Vet</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Feature</div>
+        <div class="meta-val">VeeTron (AI SOAP Module)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Platform</div>
+        <div class="meta-val">Flutter — Web / Mobile / Tablet</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Role</div>
+        <div class="meta-val">Lead Product Designer</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Status</div>
+        <div class="meta-val">Under Development</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 STAKES -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">01 &nbsp;·&nbsp; Stakes</span>
+    <h2>The consultation was happening. No record of it was.</h2>
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">of a vet's working day spent on documentation — not patient care</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2+ hrs</div>
+        <div class="stat-label">of SOAP notes written daily — often after clinic hours, from home</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">61%</div>
+        <div class="stat-label">of vets report burnout levels higher than the general population</div>
+      </div>
+    </div>
+    <p>Vee.Vet had appointment scheduling, shift management, patient histories, and hospital dashboards. What it didn't have was a way to capture what happened inside the room — the clinical conversation between vet, tech, and pet owner that forms the basis of every SOAP note.</p>
+    <p>Without that capture, vets were reconstructing consultations from memory — typing notes between appointments, during lunch, or after their last patient. At 20 appointments per day, 8–10 minutes per manual SOAP note, that's over 2.5 hours of documentation burden every single day.</p>
+    <p>Documentation-related stress is now the leading driver of after-hours work and burnout in the veterinary profession. The clinical data existed — it just lived entirely in the vet's head.</p>
+  </div>
+</div>
+
+<!-- 02 RESEARCH -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">02 &nbsp;·&nbsp; Research</span>
+    <h2>Three sources. One clear signal.</h2>
+    <div class="research-list">
+      <div class="r-item">
+        <div class="r-num">1</div>
+        <div>
+          <div class="r-title">Industry documentation benchmarks</div>
+          <div class="r-detail">Vets spend 5–10 minutes per SOAP note when writing manually. At 20–25 appointments per day, that compounds to 2–2.5 hours of daily documentation. Self-reported estimates consistently undercount real time because the burden arrives in invisible fragments: context-switching between patients, memory recall, and mid-note corrections that accumulate across the day.</div>
+          <div class="r-cite">PawfectNotes 2026 &nbsp;·&nbsp; NotuDocs Apr 2026 &nbsp;·&nbsp; HappyDoc Mar 2026</div>
+        </div>
+      </div>
+      <div class="r-item">
+        <div class="r-num">2</div>
+        <div>
+          <div class="r-title">Veterinary burnout studies</div>
+          <div class="r-detail">The 2023 Merck Animal Health Wellbeing Study found 61% of veterinarians report exhaustion higher than the general US population. Research published in Frontiers in Veterinary Science identifies excessive documentation time as a primary contributor. Burnout risk exceeds 50% within the first 5 years — the highest-volume period when vets are carrying the heaviest appointment loads.</div>
+          <div class="r-cite">Merck Animal Health Veterinarian Wellbeing Study 2023 &nbsp;·&nbsp; Frontiers in Veterinary Science 2024</div>
+        </div>
+      </div>
+      <div class="r-item">
+        <div class="r-num">3</div>
+        <div>
+          <div class="r-title">Competitor landscape validation</div>
+          <div class="r-detail">PetDesk Scribe, PawfectNotes, HappyDoc, and VetGeni are all solving the same problem in North America — recording consultations and generating SOAP notes via AI. 39% of vets who use AI already use it specifically for documentation. The market signal is unambiguous: the problem is real, the demand is active, and the gap inside Vee.Vet is specific and addressable.</div>
+          <div class="r-cite">PetDesk Scribe product page &nbsp;·&nbsp; VetGeni 2026 AI Scribe Buyer's Guide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 PROBLEM STATEMENT -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">03 &nbsp;·&nbsp; Problem Statement</span>
+    <h2>One sentence. Every word earned.</h2>
+    <div class="problem-box">
+      <p>Active-shift veterinarians handling 15–25 appointments per day fail to complete accurate SOAP documentation during clinic hours because no tool bridges the real-time consultation and the structured clinical record — resulting in 2+ hours of after-hours charting daily and documentation-driven burnout across 61% of the profession.</p>
+      <div class="formula-pills">
+        <span class="formula-pill">Specific user ✓</span>
+        <span class="formula-pill">Specific action ✓</span>
+        <span class="formula-pill">Root cause ✓</span>
+        <span class="formula-pill">Measurable outcome ✓</span>
+        <span class="formula-pill">Evidence cited ✓</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 OPTIONS -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">04 &nbsp;·&nbsp; Options Considered</span>
+    <h2>Three approaches. One decision.</h2>
+    <div class="options-list">
+      <div class="opt-card">
+        <div class="opt-head">
+          <div class="opt-name">Option A — Structured in-consultation form</div>
+          <span class="badge badge-r">Rejected</span>
+        </div>
+        <div class="opt-desc">Give vets a structured digital form to complete during the appointment — Subjective, Objective, Assessment, Plan fields filled in real time alongside the examination.</div>
+        <div class="opt-reason">Rejected: Requires the vet to divide attention between screen and patient. The consultation degrades. Pet owners notice when the vet is typing, not examining. Clinical detail suffers when the vet is managing a form rather than managing the animal.</div>
+      </div>
+      <div class="opt-card">
+        <div class="opt-head">
+          <div class="opt-name">Option B — Post-consultation voice dictation</div>
+          <span class="badge badge-r">Rejected</span>
+        </div>
+        <div class="opt-desc">After the appointment ends, the vet dictates a summary into the app, which transcribes and structures it into a SOAP note format.</div>
+        <div class="opt-reason">Rejected: Shifts the burden to the gap between back-to-back appointments — still memory-dependent, still time-consuming. Clinical detail degrades when recalled 3 appointments later. Solves the format problem, not the capture problem.</div>
+      </div>
+      <div class="opt-card chosen">
+        <div class="opt-head">
+          <div class="opt-name">Option C — Ambient real-time recording → AI SOAP pipeline</div>
+          <span class="badge badge-c">Chosen</span>
+        </div>
+        <div class="opt-desc">The vet presses record when the appointment begins. The session captures the full consultation audio in the background. When stopped, an AI pipeline (STT via Whisper → prompt → SOAP template) generates a structured note ready for review — not writing.</div>
+        <div class="opt-reason">Chosen: Captures everything in the moment. The vet's job shifts from author to reviewer. The consultation is completely uninterrupted. Clinical accuracy is anchored to the actual conversation, not memory reconstruction 40 minutes later.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 TRADEOFF -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">05 &nbsp;·&nbsp; Decision + Tradeoff</span>
+    <h2>What we built — and what we gave up to build it.</h2>
+    <div class="tradeoff-row">
+      <div class="tc-col tc-gained">
+        <span class="tc-label">Gained</span>
+        <div class="tc-text">Real-time clinical capture. Vet's full attention stays in the room. Documentation shifts from 10-minute authoring to 90-second review. After-hours charting near-eliminated for active shift appointments.</div>
+      </div>
+      <div class="tc-col tc-lost">
+        <span class="tc-label">Lost</span>
+        <div class="tc-text">Audio recording introduces consent requirements and STT accuracy risk in noisy clinic environments. Power-users who prefer granular structured dictation lose that fine-grained control in the initial flow.</div>
+      </div>
+      <div class="tc-col tc-why">
+        <span class="tc-label">Why Accepted</span>
+        <div class="tc-text">Consent captured at appointment booking level. STT risk mitigated by mandatory vet review before any note is finalized. The alternative — typing during the exam — destroys consultation quality entirely. The tradeoff math is clear.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 SCREENS -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">06 &nbsp;·&nbsp; Screens</span>
+    <h2>Six screens. Every decision annotated.</h2>
+    <div class="screens-list">
+
+      <div class="screen-pair">
+        <div class="screen-frame">
+          <div class="browser-bar">
+            <span class="dot" style="background:#ff5f57"></span>
+            <span class="dot" style="background:#ffbd2e"></span>
+            <span class="dot" style="background:#28c840"></span>
+          </div>
+          <img src="images/Vet.png" alt="VeeTron — appointment view, pre-recording state">
+        </div>
+        <div class="screen-note">
+          <div class="sn-step">1</div>
+          <div class="sn-title">Appointment view — pre-recording state</div>
+          <div class="sn-body">The <strong>Record button surfaces only when both shift and appointment are simultaneously active</strong> — not as a persistent global feature. This prevents accidental recordings outside the clinical window. SOAP tabs are already visible but empty, signalling that documentation will build here — not on a separate screen after the session. The patient panel (Willow's profile, alerts, medications, vaccines) stays fixed on the right because the vet needs clinical context without navigating away.</div>
+        </div>
+      </div>
+
+      <div class="screen-pair flip">
+        <div class="screen-frame">
+          <div class="browser-bar">
+            <span class="dot" style="background:#ff5f57"></span>
+            <span class="dot" style="background:#ffbd2e"></span>
+            <span class="dot" style="background:#28c840"></span>
+          </div>
+          <img src="images/Vet_-_Recording.png" alt="VeeTron — active recording with live timer">
+        </div>
+        <div class="screen-note">
+          <div class="sn-step">2</div>
+          <div class="sn-title">Active recording — timer in header, Pause + Stop visible</div>
+          <div class="sn-body">The <strong>live timer lives in the appointment header</strong> — not a separate recording modal — so the vet stays anchored to the appointment context while remaining aware the session is running. Pause and Stop & Review SOAP are co-equal CTAs with equal visual weight. The Subjective tab auto-populates first, matching the clinical documentation sequence vets already follow. This is not a new workflow — it is the existing workflow, captured.</div>
+        </div>
+      </div>
+
+      <div class="screen-pair">
+        <div class="screen-frame">
+          <div class="browser-bar">
+            <span class="dot" style="background:#ff5f57"></span>
+            <span class="dot" style="background:#ffbd2e"></span>
+            <span class="dot" style="background:#28c840"></span>
+          </div>
+          <img src="images/Vet_-_Pause.png" alt="VeeTron — paused recording state">
+        </div>
+        <div class="screen-note">
+          <div class="sn-step">3</div>
+          <div class="sn-title">Paused state — clean hold without ending the session</div>
+          <div class="sn-body"><strong>Pause creates a hold without terminating the session</strong> — the vet may step out to take a call, a second pet may arrive, or the tech needs a separate conversation with the owner. The timer shows elapsed time at pause (53:26), removing any ambiguity about session status. Both Resume Recording and Stop & Review SOAP remain available — the vet is never forced down a path before they're ready.</div>
+        </div>
+      </div>
+
+      <div class="screen-pair flip">
+        <div class="screen-frame">
+          <div class="browser-bar">
+            <span class="dot" style="background:#ff5f57"></span>
+            <span class="dot" style="background:#ffbd2e"></span>
+            <span class="dot" style="background:#28c840"></span>
+          </div>
+          <img src="images/Vet-1.png" alt="VeeTron — multiple recording segments">
+        </div>
+        <div class="screen-note">
+          <div class="sn-step">4</div>
+          <div class="sn-title">Multiple recordings — segmented capture across one consultation</div>
+          <div class="sn-body">When Pause is used, <strong>each segment stores as a discrete recording</strong> (Recording 01 — 59:20, Recording 02 — 45:15) rather than a single merged file. This lets the vet view transcription per segment or delete any segment that captured irrelevant ambient audio. The AI SOAP pipeline combines all valid segments into one output. The vet sees only the result — not the complexity underneath.</div>
+        </div>
+      </div>
+
+      <div class="screen-pair">
+        <div class="screen-frame">
+          <div class="browser-bar">
+            <span class="dot" style="background:#ff5f57"></span>
+            <span class="dot" style="background:#ffbd2e"></span>
+            <span class="dot" style="background:#28c840"></span>
+          </div>
+          <img src="images/Vet_-_Summary-1.png" alt="VeeTron — SOAP generated, four sections ready for review">
+        </div>
+        <div class="screen-note">
+          <div class="sn-step">5</div>
+          <div class="sn-title">SOAP generated — all four sections, ready to review</div>
+          <div class="sn-body">When stopped, <strong>all four SOAP sections are generated and surfaced simultaneously</strong> — Subjective, Objective, Assessment, Plan for next. The vet doesn't wait through section-by-section loading. The complete note is the output. Resume Recording remains available if something was missed. Finalize SOAP is the clear forward action — not "Save" or "Submit" but Finalize, reflecting the clinical and legal significance of signing off a patient record.</div>
+        </div>
+      </div>
+
+      <div class="screen-pair flip">
+        <div class="screen-frame">
+          <div class="browser-bar">
+            <span class="dot" style="background:#ff5f57"></span>
+            <span class="dot" style="background:#ffbd2e"></span>
+            <span class="dot" style="background:#28c840"></span>
+          </div>
+          <img src="images/Vet_-_Summary.png" alt="VeeTron — Finalize SOAP with Export Center">
+        </div>
+        <div class="screen-note">
+          <div class="sn-step">6</div>
+          <div class="sn-title">Finalize SOAP — Export Center with four co-primary exit paths</div>
+          <div class="sn-body">Four export options (Copy All, Download/Print, Send Email, CoVet Extension) are <strong>co-primary because the exit workflow is not uniform across practices</strong>. Hospital share for the practice record. Email for referring vets or pet owners. Print for paper-reliant clinics. Export Status (For Review → Ready for Export → Exported → Not for Export) gives the hospital visibility into finalized notes — solving the practice-side coordination problem without any extra workflow from the vet.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 07 OUTCOME -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">07 &nbsp;·&nbsp; Outcome</span>
+    <h2>Estimated impact — benchmarked with methodology.</h2>
+    <div class="outcome-grid">
+      <div class="oc-card">
+        <div class="oc-num">~80%</div>
+        <div class="oc-label">reduction in per-note documentation time — from 8–10 min manual writing to 1–2 min AI review</div>
+        <div class="oc-cite">PawfectNotes 2026 benchmark · applied to 20 appointments/day baseline</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-num">1.5–2 hrs</div>
+        <div class="oc-label">of vet time recovered per active shift day — consistent with AI scribe industry reports of 30–60 min daily savings</div>
+        <div class="oc-cite">VetGeni 2026 AI Scribe Buyer's Guide</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-num">Near-zero</div>
+        <div class="oc-label">after-hours documentation burden for active shift appointments — the primary driver behind 61% vet burnout</div>
+        <div class="oc-cite">Merck Animal Health Wellbeing Study 2023</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-num">39%</div>
+        <div class="oc-label">of vets already using AI use it specifically for documentation — confirming category adoption readiness at launch</div>
+        <div class="oc-cite">PetDesk Scribe product data 2025</div>
+      </div>
+    </div>
+    <p class="disclaimer">Product is pre-launch. All impact figures are estimated from published industry benchmarks with cited methodology. Post-launch instrumentation is scoped and in place for validation.</p>
+  </div>
+</div>
+
+<!-- 08 WHAT'S NEXT -->
+<div class="wrap">
+  <div class="section">
+    <span class="section-tag">08 &nbsp;·&nbsp; What's Next</span>
+    <h2>The first shipped version is not the final answer.</h2>
+    <div class="next-box">
+      <p>Next sprint: A/B test auto-template selection — AI predicts appointment type from shift context and patient history — versus the current manual template selection. Hypothesis: 40% of remaining friction after the recording step is at template selection; a correctly predicted template eliminates it entirely.</p>
+      <p>The appointment type data needed to train this model is already being captured by Vee.Vet's scheduling system. The instrumentation is in place. The open question is whether prediction accuracy is high enough to surface confidently to the vet — and at what confidence threshold does auto-select help more than it frustrates.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-text">
+      Designed by <a href="https://uxamaan.com">Amaan Ullah Babar</a> &nbsp;·&nbsp; Senior Product Designer &nbsp;·&nbsp; Vee.Vet / VeeTron &nbsp;·&nbsp; 2025
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
