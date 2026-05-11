@@ -324,12 +324,12 @@
             <span class="dot" style="background:#ffbd2e"></span>
             <span class="dot" style="background:#28c840"></span>
           </div>
-          <img src="images/Vet.png" alt="VeeTron — appointment view, pre-recording state">
+          <img src="screen-1-initial.png" alt="VeeTron — appointment view">
         </div>
         <div class="screen-note">
           <div class="sn-step">1</div>
           <div class="sn-title">Appointment view — pre-recording state</div>
-          <div class="sn-body">The <strong>Record button surfaces only when both shift and appointment are simultaneously active</strong> — not as a persistent global feature. This prevents accidental recordings outside the clinical window. SOAP tabs are already visible but empty, signalling that documentation will build here — not on a separate screen after the session. The patient panel (Willow's profile, alerts, medications, vaccines) stays fixed on the right because the vet needs clinical context without navigating away.</div>
+          <div class="sn-body">The <strong>Record button surfaces only when both shift and appointment are simultaneously active</strong>.</div>
         </div>
       </div>
 
@@ -340,12 +340,12 @@
             <span class="dot" style="background:#ffbd2e"></span>
             <span class="dot" style="background:#28c840"></span>
           </div>
-          <img src="images/Vet_-_Recording.png" alt="VeeTron — active recording with live timer">
+          <img src="screen-2-recordings.png" alt="VeeTron — active recording">
         </div>
         <div class="screen-note">
           <div class="sn-step">2</div>
-          <div class="sn-title">Active recording — timer in header, Pause + Stop visible</div>
-          <div class="sn-body">The <strong>live timer lives in the appointment header</strong> — not a separate recording modal — so the vet stays anchored to the appointment context while remaining aware the session is running. Pause and Stop & Review SOAP are co-equal CTAs with equal visual weight. The Subjective tab auto-populates first, matching the clinical documentation sequence vets already follow. This is not a new workflow — it is the existing workflow, captured.</div>
+          <div class="sn-title">Active recording — timer in header</div>
+          <div class="sn-body">The <strong>live timer lives in the appointment header</strong> — so the vet stays anchored.</div>
         </div>
       </div>
 
@@ -356,12 +356,12 @@
             <span class="dot" style="background:#ffbd2e"></span>
             <span class="dot" style="background:#28c840"></span>
           </div>
-          <img src="images/Vet_-_Pause.png" alt="VeeTron — paused recording state">
+          <img src="screen-3-recording.png" alt="VeeTron — multiple segments">
         </div>
         <div class="screen-note">
           <div class="sn-step">3</div>
-          <div class="sn-title">Paused state — clean hold without ending the session</div>
-          <div class="sn-body"><strong>Pause creates a hold without terminating the session</strong> — the vet may step out to take a call, a second pet may arrive, or the tech needs a separate conversation with the owner. The timer shows elapsed time at pause (53:26), removing any ambiguity about session status. Both Resume Recording and Stop & Review SOAP remain available — the vet is never forced down a path before they're ready.</div>
+          <div class="sn-title">Recording Segments</div>
+          <div class="sn-body">The AI SOAP pipeline combines all valid segments into one output.</div>
         </div>
       </div>
 
@@ -372,12 +372,12 @@
             <span class="dot" style="background:#ffbd2e"></span>
             <span class="dot" style="background:#28c840"></span>
           </div>
-          <img src="images/Vet-1.png" alt="VeeTron — multiple recording segments">
+          <img src="screen-4-paused.png" alt="VeeTron — paused state">
         </div>
         <div class="screen-note">
           <div class="sn-step">4</div>
-          <div class="sn-title">Multiple recordings — segmented capture across one consultation</div>
-          <div class="sn-body">When Pause is used, <strong>each segment stores as a discrete recording</strong> (Recording 01 — 59:20, Recording 02 — 45:15) rather than a single merged file. This lets the vet view transcription per segment or delete any segment that captured irrelevant ambient audio. The AI SOAP pipeline combines all valid segments into one output. The vet sees only the result — not the complexity underneath.</div>
+          <div class="sn-title">Paused state — clean hold</div>
+          <div class="sn-body"><strong>Pause creates a hold without terminating the session</strong>.</div>
         </div>
       </div>
 
@@ -388,12 +388,12 @@
             <span class="dot" style="background:#ffbd2e"></span>
             <span class="dot" style="background:#28c840"></span>
           </div>
-          <img src="images/Vet_-_Summary-1.png" alt="VeeTron — SOAP generated, four sections ready for review">
+          <img src="screen-5-summary.png" alt="VeeTron — SOAP generated">
         </div>
         <div class="screen-note">
           <div class="sn-step">5</div>
-          <div class="sn-title">SOAP generated — all four sections, ready to review</div>
-          <div class="sn-body">When stopped, <strong>all four SOAP sections are generated and surfaced simultaneously</strong> — Subjective, Objective, Assessment, Plan for next. The vet doesn't wait through section-by-section loading. The complete note is the output. Resume Recording remains available if something was missed. Finalize SOAP is the clear forward action — not "Save" or "Submit" but Finalize, reflecting the clinical and legal significance of signing off a patient record.</div>
+          <div class="sn-title">SOAP generated — ready to review</div>
+          <div class="sn-body">All four SOAP sections are generated and surfaced simultaneously.</div>
         </div>
       </div>
 
@@ -404,12 +404,12 @@
             <span class="dot" style="background:#ffbd2e"></span>
             <span class="dot" style="background:#28c840"></span>
           </div>
-          <img src="images/Vet_-_Summary.png" alt="VeeTron — Finalize SOAP with Export Center">
+          <img src="screen-6-export.png" alt="VeeTron — Finalize SOAP">
         </div>
         <div class="screen-note">
           <div class="sn-step">6</div>
-          <div class="sn-title">Finalize SOAP — Export Center with four co-primary exit paths</div>
-          <div class="sn-body">Four export options (Copy All, Download/Print, Send Email, CoVet Extension) are <strong>co-primary because the exit workflow is not uniform across practices</strong>. Hospital share for the practice record. Email for referring vets or pet owners. Print for paper-reliant clinics. Export Status (For Review → Ready for Export → Exported → Not for Export) gives the hospital visibility into finalized notes — solving the practice-side coordination problem without any extra workflow from the vet.</div>
+          <div class="sn-title">Finalize SOAP — Export Center</div>
+          <div class="sn-body">Four export options are co-primary because the exit workflow is not uniform.</div>
         </div>
       </div>
 
